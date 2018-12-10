@@ -1,0 +1,50 @@
+## Basic Operation
+If someone has configured and flashed this firmware to an arduino for you to use, this is where you should read. 
+
+### System startup
+Upon powering on the system, you should send the following commands to resume from where you left off last time:
+
+ 1. "**LOAD**". This loads the PID controller settings that were configured for you.
+ 2. "**SET;0**". This ensures all channels are set to 0psi before starting.
+ 3. "**MODE;1**". This ensures you are in "pressure control" mode
+
+### Decide what you want to see
+Now you can choose whether you want to see the live pressure output or not
+ 1. "**ON**". This turns on the live pressure output
+ 2. "**OFF**". This turns off the live pressure output
+ 3. "**TIME; 100**" This will set the output time to 100 ms (10 HZ). Feel free ro set this however fast you want it.
+
+### Set pressures and go!
+Now you can set pressures and the controller will take you there. It's as simple as that!
+ 1. "**SET;#**". This sets the desired pressure for all channels.
+ 2. "**SET;#1;#2;...;#N**". This sets the desired pressure separately for each channel (assuming you have N channels).
+
+### Saving incoming data 
+If you want to save the measured pressure, you need to intercept the incoming serial stream. In addition, you need to filter out all of the command echos that happen every time you send a command (like a new setpoint).
+
+#### The simple way - copy & paste
+The simple (but cumbersome) way to do this is just to use a serial material (like Arduino's serial monitor baked into their IDE). 
+
+ 1. Turn on the data stream with the "**ON**" command
+ 2. Do your tests
+ 3. Turn the stream off with the "**OFF**" command.
+ 4. Copy and paste all of the incoming data into a spreadsheet or text file to save and use later.
+ 5. *Don't forget to delete all of the rows with commands in them* (you'll have to hunt for them).
+
+#### The slick way - directly intercept the incoming stream
+If you can set up a direct interface to the incoming serial line with MATLAB or python, this is much nicer. Now you can automatically save all the data, and you can filter out command echos. **Command echos ALWAYS start with an underscore ("_") character.** This makes it easy to set up a quick if-statement to check if the first character in the incoming line of data is an underscore.
+
+## Configuring the Firmware
+This is where to read if you are setting up this system to be used.
+
+### You only need to edit the main file:
+Things to change depending on your hardware:
+ 1. Number of channels (`MAX_NUM_CHANNELS`)
+ 2. Sensor type (set `SENSOR_ANALOG` and `SENSOR_I2C` true or false depending on the type you are using.)
+ 3. Control type (set the types true or false depending on which one you want to use).
+ 4. Valve pins (set the pairs of pins to use as "channels")
+ 5. i2c addresses (if using i2c sensors)
+ 6. Default controller settings
+
+## Configuring the PID gains
+You can pretty much just use the [Ziegler-Nichols](https://en.wikipedia.org/wiki/PID_controller#Ziegler%E2%80%93Nichols_method) method verbatim.
