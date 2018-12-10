@@ -47,4 +47,4 @@ Things to change depending on your hardware:
  6. Default controller settings
 
 ## Configuring the PID gains
-You can pretty much just use the [Ziegler-Nichols](https://en.wikipedia.org/wiki/PID_controller#Ziegler%E2%80%93Nichols_method) method verbatim.
+You can pretty much just use the <a href="https://en.wikipedia.org/wiki/PID_controller#Ziegler%E2%80%93Nichols_method" target="_blank">Ziegler-Nichols</a> method verbatim.
