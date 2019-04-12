@@ -1,3 +1,5 @@
+## Dependencies
+
 ## Structure
 Serial commands follow a simple "COMMAND+ARGUMENTS" structure, with the separator character being the semicolon.
 
@@ -51,6 +53,20 @@ Examples:
 
 *When setting things for individual channels, the number of arguments must equal the number of channels.
 
+## Run Trajectories
+|Command|Arguments|Description
+|--|--|--
+|TRAJCONFIG| [#0; #1; #2] | Set the trajectory settings
+||| #0 = Starting Index (`int`, can be 0 &rarr; max_length-1)
+||| #1 = Trajectory Length (`int`)
+||| #2 = Wrap the trajectory (`bool`)
+|TRAJSET| [#0, #1, #2;...;#N+1]| Set the trajectory line by line
+||| #0 = index (`int`, can be 0 &rarr; max_length-1)
+||| #1 = time point (`float`)
+||| #2;...;#N+1 = pressure setpoints for all channels (`float`)
+
+
+
 ## View Current Settings
 To view the current settings of any of the parameters you can control, simply omit any arguments you would normally put after the commands.
 
@@ -59,3 +75,4 @@ Example:
 "PID" will return the gains for all channels
 "TIME" will return the desired loop time
 etc.
+
