@@ -51,7 +51,7 @@ If you can set up a direct interface to the incoming serial line with MATLAB or 
 ## Configuring the Firmware
 This is where to read if you are setting up this system to be used.
 
-### You only need to edit the main file:
+### We use configuration files in the "config" folder :
 Things to change depending on your hardware:
  1. Number of channels (`MAX_NUM_CHANNELS`)
  2. Sensor type (set `SENSOR_ANALOG` and `SENSOR_I2C` true or false depending on the type you are using.)
@@ -59,6 +59,8 @@ Things to change depending on your hardware:
  4. Valve pins (set the pairs of pins to use as "channels")
  5. i2c addresses (if using i2c sensors)
  6. Default controller settings
+
+NOTE: you might also need to change the number of channels in the "traj" class, since I haven't found a nice way to make that depend on the config file yet.
 
 ## Configuring the PID gains
 You can pretty much just use the <a href="https://en.wikipedia.org/wiki/PID_controller#Ziegler%E2%80%93Nichols_method" target="_blank">Ziegler-Nichols</a> method verbatim.
