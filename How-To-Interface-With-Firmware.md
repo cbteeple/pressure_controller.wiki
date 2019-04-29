@@ -1,3 +1,17 @@
+## Safety Features
+
+### Pressure Runaway Watchdog
+Looks at the pressure in all of the currently active channels, and immediately vents all channels if any channel goes above a configurable maximum. Things can get damaged if the pressure were to accidentally reach too high, so this always runs.
+To set the maximum pressures:
+ 1. "**MAXP;[some value]**" - Set the pressure where the watchdog should trigger.
+
+
+### Setpoint Guarding
+When in pressure control mode (*mode 1*), the setpoint is only allowed between some upper and lower bound
+ 1. "**MAXP;[some value]**" - Maximum pressure, same as the watchdog pressure. We don't allow pressure to be commanded higher than this
+ 2. "**MINP;[some value]**" - Minimum pressure. Don't allow pressures to be set smaller than this.
+
+
 ## Basic Operation
 If someone has configured and flashed this firmware to an arduino for you to use, this is where you should read. 
 
@@ -7,11 +21,6 @@ Upon powering on the system, you should send the following commands to resume fr
  1. "**LOAD**". This loads the PID controller settings that were configured for you. (This is automatically executed on startup)
  2. "**SET;0**". This ensures all channels are set to 0psi before starting.
  3. "**MODE;1**". This ensures you are in "pressure control" mode
-
-### Pressure Runaway Watchdog
-Looks at the pressure in all of the currently active channels, and immediately vents all channels if any channel goes above a configurable maximum. Things can get damaged if the pressure were to accidentally reach too high, so this always runs.
-To set the maximum pressures:
- 1. "**MAXP;[some value]**", set the pressure where the watchdog should trigger.
 
 ### Decide what you want to see
 Now you can choose whether you want to see the live pressure output or not
