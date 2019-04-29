@@ -13,6 +13,9 @@ Examples:
 
 |Command|Arguments|Description
 |--|--|--
+|ECHO| [#]| Set whether commands are echoed (`bool`)
+|||0 = Off - No commands are echoed back (silent mode)
+|||1 = On - commands are echoed back on the serial line. Command echos are always preceded by an underscore
 |ON| [none] | Start the live pressure output
 |OFF| [none] | Stop the live pressure output
 |LOAD| [none]| Load settings from onboard storage
@@ -20,6 +23,7 @@ Examples:
 |MODE| [#]| Set the control mode (`bool`)
 |||0 = direct control of valve states
 |||1 = pressure control using PID and sensors)
+|||2 = pressure trajectory following
 |TIME| [#] | Set the desired loop time for measurement outputs (in ms) (`int`)
 
 
