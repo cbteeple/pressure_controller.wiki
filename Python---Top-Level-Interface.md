@@ -21,7 +21,8 @@ This sets and saves a bunch of settings from a file
 1. Create a config file in the `config` folder.
     * Configuration files are "*.yaml*" files with a few specific fields (see examples in the `config` folder)
     * config files must be stored in the `config` folder.
-2. `python config.py [config file name]`
+2. `python config.py [config_file]`
+    * **config_file** - name of the configuration file you want to use. It can include folders too.
 
 
 ## Set Pressure Manually
@@ -64,3 +65,5 @@ You must build trajectories from setup files before you can send them. Do not tr
 Execute the pressure trajectory you just sent
 
 `python run_pre_built.py [wrap]`
+
+* **wrap** - 0 or 1 - Wrap the trajectory (go back to time=0 when finished to create an endless loop)
