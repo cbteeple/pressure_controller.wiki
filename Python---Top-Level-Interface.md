@@ -6,8 +6,11 @@ python build_traj.py example/setpoint_traj_demo
 # Configure the pressure controller with the default profile
 python config.py default
 
-# Send the built trajectory
+# Load the built trajectory onto the controller, and time-stretch by 1.5x
+python send_pre_built.py example/setpoint_traj_demo 1.5
 
+# Run the trajectory, with wrapping turned on
+python run_pre_built.py 1
 ```
 
 
