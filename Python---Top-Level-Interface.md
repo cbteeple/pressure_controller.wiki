@@ -24,11 +24,14 @@ This sets and saves a bunch of settings from a file
 2. `python config.py [config file name]`
 
 
-## Set Pressure Manually.py
-Send a single pressure setpoint
+## Set Pressure Manually
 
-`python set_pressure.py [pressure in psi]`
+`python set_pressure.py [p1] [p2] ... [pn]`
+* **no arguments** - Pressure is set to o
+* **p1** - Pressure [in psi] - To set all pressure equal, send one value
+* **p1, p2, ...,pn** - Pressure [in psi] - To set pressure individually, the number of pressure sent must equal the number of channels (n).
 
+Once running, use keyboard keys to move the pressure up and down.
 
 
 ## Run a pre-built trajectory on the controller
