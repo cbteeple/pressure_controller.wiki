@@ -6,7 +6,7 @@ python build_traj.py example/setpoint_traj_demo
 # Configure the pressure controller with the default profile
 python config.py default
 
-# Load the built trajectory onto the controller, and time-stretch by 1.5x
+# Load the built trajectory onto the controller, and speed-stretch by 1.5x
 python send_pre_built.py example/setpoint_traj_demo 1.5
 
 # Run the trajectory, with wrapping turned on
@@ -55,7 +55,7 @@ Send a pressure trajectory
 `python send_pre_built.py [traj_profile] [speed_factor]`
 
 * **traj_profile** - name of trajectory you just built
-* **speed_factor** - Time-stretch a trajectory (Times are multiplied by this factor)
+* **speed_factor** - Time-stretch a trajectory (Times are divided by this factor)
 
 You must build trajectories from setup files before you can send them. Do not try to create trajectory files yourself.
 
