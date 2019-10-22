@@ -13,4 +13,4 @@ run send_pre_built.py example/setpoint_traj_demo 1.5
 run run_pre_built.py 1
 ```
 
-See (Python Top-Level Documentation)[https://github.com/cbteeple/pressure_controller/wiki/Python-Interface-(Top-Level)] for more details about how this all works
+See [Python Top-Level Documentation](https://github.com/cbteeple/pressure_controller/wiki/Python-Interface-(Top-Level)) for more details about how this all works
