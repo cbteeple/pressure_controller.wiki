@@ -3,7 +3,7 @@
 # Build your trajectory
 run build_traj.py example/setpoint_traj_demo
 
-# Configure the pressure controller with the default profile
+# Configure the pressure controller with the "tube feet" profile
 run config.py tube_feet
 
 # Load the built trajectory onto the controller, and speed-stretch by 1.5x
