@@ -6,6 +6,8 @@ _Run these commands in a linux terminal. If you are using an IPython console (li
 python build_traj.py example/setpoint_traj_demo
 
 # Configure the pressure controller with the default profile
+#    This step only needs to be run when you are updating parameters.
+#    The last profile to be configured is always loaded on startup
 python config.py default
 
 # Load the built trajectory onto the controller, and speed-stretch by 1.5x
