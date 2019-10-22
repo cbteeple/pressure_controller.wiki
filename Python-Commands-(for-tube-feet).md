@@ -8,7 +8,8 @@ run build_traj.py example/setpoint_traj_demo
 #   The last profile to be configured is always loaded on startup
 run config.py tube_feet
 
-# Load the built trajectory onto the controller, and speed-stretch by 1.5x, with wrapping turned on
+# Run the built trajectory onto the controller,
+#    and speed-stretch by 1.5x, with wrapping turned on
 run run_send_pre_built.py example/setpoint_traj_demo 1.5 1
 
 ```
