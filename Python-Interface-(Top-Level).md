@@ -1,3 +1,5 @@
+_Run these commands in a linux terminal. If you are using an IPython console (like in spyder), replace "**python**" with "**run**"_
+
 ## Common usage example:
 ```console 
 # Build your trajectory
